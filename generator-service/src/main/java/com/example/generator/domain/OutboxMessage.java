@@ -14,7 +14,7 @@ import java.util.UUID;
 @Entity
 @Table(
         name = "gen_outbox",
-        indexes = {@Index(name = "idx_outbox_status_created", columnList = "status, created_at")})
+        indexes = {@Index(name = "idx_gen_outbox_status_created", columnList = "status, created_at")})
 public class OutboxMessage {
   @Id
   @Column(name = "id", nullable = false)

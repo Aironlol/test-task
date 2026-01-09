@@ -7,16 +7,15 @@ import com.example.registrar.messaging.EventAckMessage;
 import com.example.registrar.messaging.EventCreatedMessage;
 import com.example.registrar.repo.OutboxMessageRepository;
 import com.example.registrar.repo.RegisteredEventRepository;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Instant;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.databind.ObjectMapper;
 
 @Component
 public class EventCreatedListener {

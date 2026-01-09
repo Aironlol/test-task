@@ -7,7 +7,6 @@ import com.example.generator.domain.OutboxStatus;
 import com.example.generator.messaging.EventCreatedMessage;
 import com.example.generator.repo.GeneratedEventRepository;
 import com.example.generator.repo.OutboxMessageRepository;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
@@ -17,6 +16,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.databind.ObjectMapper;
 
 @Component
 public class EventGeneratorJob {

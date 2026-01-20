@@ -6,10 +6,21 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 @Table(name = "gen_events")
 public class GeneratedEvent {
   @Id
@@ -34,53 +45,6 @@ public class GeneratedEvent {
 
   @Column(name = "acked_at")
   private Instant ackedAt;
-
-  protected GeneratedEvent() {}
-
-  public GeneratedEvent(
-      UUID id,
-      String creatorService,
-      String eventType,
-      String payload,
-      Instant occurredAt,
-      EventStatus status,
-      Instant ackedAt) {
-    this.id = id;
-    this.creatorService = creatorService;
-    this.eventType = eventType;
-    this.payload = payload;
-    this.occurredAt = occurredAt;
-    this.status = status;
-    this.ackedAt = ackedAt;
-  }
-
-  public UUID getId() {
-    return id;
-  }
-
-  public String getCreatorService() {
-    return creatorService;
-  }
-
-  public String getEventType() {
-    return eventType;
-  }
-
-  public String getPayload() {
-    return payload;
-  }
-
-  public Instant getOccurredAt() {
-    return occurredAt;
-  }
-
-  public EventStatus getStatus() {
-    return status;
-  }
-
-  public Instant getAckedAt() {
-    return ackedAt;
-  }
 
   public void markAcked(Instant ackedAt) {
     this.status = EventStatus.ACKED;

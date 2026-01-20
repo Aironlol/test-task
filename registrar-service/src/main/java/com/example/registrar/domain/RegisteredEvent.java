@@ -5,10 +5,21 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(
     name = "reg_events",
     indexes = {
@@ -38,56 +49,5 @@ public class RegisteredEvent {
 
   @Column(name = "ack_enqueued", nullable = false)
   private boolean ackEnqueued;
-
-  protected RegisteredEvent() {}
-
-  public RegisteredEvent(
-      UUID eventId,
-      String sourceService,
-      String eventType,
-      Instant occurredAt,
-      String payload,
-      Instant registeredAt,
-      boolean ackEnqueued) {
-    this.eventId = eventId;
-    this.sourceService = sourceService;
-    this.eventType = eventType;
-    this.occurredAt = occurredAt;
-    this.payload = payload;
-    this.registeredAt = registeredAt;
-    this.ackEnqueued = ackEnqueued;
-  }
-
-  public UUID getEventId() {
-    return eventId;
-  }
-
-  public String getSourceService() {
-    return sourceService;
-  }
-
-  public String getEventType() {
-    return eventType;
-  }
-
-  public Instant getOccurredAt() {
-    return occurredAt;
-  }
-
-  public String getPayload() {
-    return payload;
-  }
-
-  public Instant getRegisteredAt() {
-    return registeredAt;
-  }
-
-  public boolean isAckEnqueued() {
-    return ackEnqueued;
-  }
-
-  public void setAckEnqueued(boolean ackEnqueued) {
-    this.ackEnqueued = ackEnqueued;
-  }
 }
 

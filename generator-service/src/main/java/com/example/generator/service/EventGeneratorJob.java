@@ -5,6 +5,7 @@ import com.example.generator.domain.GeneratedEvent;
 import com.example.generator.domain.OutboxMessage;
 import com.example.generator.domain.OutboxStatus;
 import com.example.generator.messaging.EventCreatedMessage;
+import com.example.generator.mapper.EventMapper;
 import com.example.generator.repo.GeneratedEventRepository;
 import com.example.generator.repo.OutboxMessageRepository;
 import java.time.Instant;
@@ -25,6 +26,7 @@ public class EventGeneratorJob {
   private final GeneratedEventRepository eventRepository;
   private final OutboxMessageRepository outboxRepository;
   private final ObjectMapper objectMapper;
+  private final EventMapper eventMapper;
   private final String serviceName;
   private final String createdTopic;
 
@@ -32,11 +34,13 @@ public class EventGeneratorJob {
       GeneratedEventRepository eventRepository,
       OutboxMessageRepository outboxRepository,
       ObjectMapper objectMapper,
+      EventMapper eventMapper,
       @Value("${app.service-name}") String serviceName,
       @Value("${app.kafka.created-topic}") String createdTopic) {
     this.eventRepository = eventRepository;
     this.outboxRepository = outboxRepository;
     this.objectMapper = objectMapper;
+    this.eventMapper = eventMapper;
     this.serviceName = serviceName;
     this.createdTopic = createdTopic;
   }
@@ -49,25 +53,29 @@ public class EventGeneratorJob {
     String eventType = "DEMO";
     String payload = objectMapper.writeValueAsString(Map.of("message", "hello", "seq", now.toString()));
 
-    GeneratedEvent event =
-        new GeneratedEvent(eventId, serviceName, eventType, payload, now, EventStatus.NEW, null);
+    GeneratedEvent event = GeneratedEvent.builder()
+        .id(eventId)
+        .creatorService(serviceName)
+        .eventType(eventType)
+        .payload(payload)
+        .occurredAt(now)
+        .status(EventStatus.NEW)
+        .build();
     eventRepository.save(event);
 
-    EventCreatedMessage createdMessage =
-        new EventCreatedMessage(eventId, serviceName, eventType, now, payload);
+    EventCreatedMessage createdMessage = eventMapper.toMessage(event);
     String messageJson = objectMapper.writeValueAsString(createdMessage);
 
-    OutboxMessage outbox =
-        new OutboxMessage(
-            UUID.randomUUID(),
-            createdTopic,
-            eventId.toString(),
-            "EventCreated",
-            messageJson,
-            OutboxStatus.NEW,
-            now,
-            null,
-            0);
+    OutboxMessage outbox = OutboxMessage.builder()
+        .id(UUID.randomUUID())
+        .topic(createdTopic)
+        .messageKey(eventId.toString())
+        .messageType("EventCreated")
+        .payload(messageJson)
+        .status(OutboxStatus.NEW)
+        .createdAt(now)
+        .attempts(0)
+        .build();
     outboxRepository.save(outbox);
 
     log.info("Создано событие: eventId={}, type={}, topic={}", eventId, eventType, createdTopic);

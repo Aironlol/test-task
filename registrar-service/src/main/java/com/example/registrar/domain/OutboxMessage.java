@@ -1,14 +1,23 @@
 package com.example.registrar.domain;
-
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(
-        name = "reg_outbox",
-        indexes = {@Index(name = "idx_reg_outbox_status_created", columnList = "status, created_at")})
+    name = "reg_outbox",
+    indexes = {@Index(name = "idx_reg_outbox_status_created", columnList = "status, created_at")})
 public class OutboxMessage {
   @Id
   @Column(name = "id", nullable = false)
@@ -42,61 +51,6 @@ public class OutboxMessage {
   @Version
   @Column(name = "version", nullable = false)
   private long version;
-
-  protected OutboxMessage() {}
-
-  public OutboxMessage(
-      UUID id,
-      String topic,
-      String messageKey,
-      String messageType,
-      String payload,
-      OutboxStatus status,
-      Instant createdAt,
-      Instant publishedAt,
-      int attempts) {
-    this.id = id;
-    this.topic = topic;
-    this.messageKey = messageKey;
-    this.messageType = messageType;
-    this.payload = payload;
-    this.status = status;
-    this.createdAt = createdAt;
-    this.publishedAt = publishedAt;
-    this.attempts = attempts;
-  }
-
-  public UUID getId() {
-    return id;
-  }
-
-  public String getTopic() {
-    return topic;
-  }
-
-  public String getMessageKey() {
-    return messageKey;
-  }
-
-  public String getMessageType() {
-    return messageType;
-  }
-
-  public String getPayload() {
-    return payload;
-  }
-
-  public OutboxStatus getStatus() {
-    return status;
-  }
-
-  public Instant getCreatedAt() {
-    return createdAt;
-  }
-
-  public int getAttempts() {
-    return attempts;
-  }
 
   public void incrementAttempts() {
     this.attempts++;

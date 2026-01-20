@@ -1,0 +1,13 @@
+E:\test-project\registrar-service\src\main\java\com\example\registrar\api\EventsController.java
+E:\test-project\registrar-service\src\main\java\com\example\registrar\config\KafkaConfig.java
+E:\test-project\registrar-service\src\main\java\com\example\registrar\domain\OutboxMessage.java
+E:\test-project\registrar-service\src\main\java\com\example\registrar\domain\OutboxStatus.java
+E:\test-project\registrar-service\src\main\java\com\example\registrar\domain\RegisteredEvent.java
+E:\test-project\registrar-service\src\main\java\com\example\registrar\messaging\EventAckMessage.java
+E:\test-project\registrar-service\src\main\java\com\example\registrar\messaging\EventCreatedMessage.java
+E:\test-project\registrar-service\src\main\java\com\example\registrar\RegistrarApplication.java
+E:\test-project\registrar-service\src\main\java\com\example\registrar\repo\OutboxMessageRepository.java
+E:\test-project\registrar-service\src\main\java\com\example\registrar\repo\RegisteredEventRepository.java
+E:\test-project\registrar-service\src\main\java\com\example\registrar\repo\RegisteredEventSpecifications.java
+E:\test-project\registrar-service\src\main\java\com\example\registrar\service\EventCreatedListener.java
+E:\test-project\registrar-service\src\main\java\com\example\registrar\service\OutboxPublisherJob.java

@@ -1,0 +1,13 @@
+com\example\registrar\service\EventCreatedListener.class
+com\example\registrar\service\OutboxPublisherJob.class
+com\example\registrar\RegistrarApplication.class
+com\example\registrar\api\EventsController.class
+com\example\registrar\messaging\EventAckMessage.class
+com\example\registrar\domain\OutboxMessage.class
+com\example\registrar\domain\OutboxStatus.class
+com\example\registrar\repo\RegisteredEventSpecifications.class
+com\example\registrar\messaging\EventCreatedMessage.class
+com\example\registrar\config\KafkaConfig.class
+com\example\registrar\repo\OutboxMessageRepository.class
+com\example\registrar\repo\RegisteredEventRepository.class
+com\example\registrar\domain\RegisteredEvent.class

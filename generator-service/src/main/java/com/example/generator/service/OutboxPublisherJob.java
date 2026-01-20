@@ -12,7 +12,8 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 @Component
 public class OutboxPublisherJob {
@@ -20,15 +21,18 @@ public class OutboxPublisherJob {
 
   private final OutboxMessageRepository outboxRepository;
   private final KafkaTemplate<String, String> kafkaTemplate;
+  private final TransactionTemplate transactionTemplate;
 
   public OutboxPublisherJob(
-      OutboxMessageRepository outboxRepository, KafkaTemplate<String, String> kafkaTemplate) {
+      OutboxMessageRepository outboxRepository,
+      KafkaTemplate<String, String> kafkaTemplate,
+      PlatformTransactionManager transactionManager) {
     this.outboxRepository = outboxRepository;
     this.kafkaTemplate = kafkaTemplate;
+    this.transactionTemplate = new TransactionTemplate(transactionManager);
   }
 
   @Scheduled(fixedDelay = 500)
-  @Transactional
   public void publish() {
     List<OutboxMessage> batch = outboxRepository.findTop50ByStatusOrderByCreatedAtAsc(OutboxStatus.NEW);
     for (OutboxMessage msg : batch) {
@@ -39,7 +43,9 @@ public class OutboxPublisherJob {
                 .send(msg.getTopic(), msg.getMessageKey(), msg.getPayload())
                 .get(10, TimeUnit.SECONDS);
         msg.markPublished(Instant.now());
-        outboxRepository.save(msg);
+        
+        transactionTemplate.executeWithoutResult(status -> outboxRepository.save(msg));
+        
         log.info(
             "Отправлено из outbox: outboxId={}, topic={}, partition={}, offset={}",
             msg.getId(),
@@ -47,7 +53,8 @@ public class OutboxPublisherJob {
             result.getRecordMetadata().partition(),
             result.getRecordMetadata().offset());
       } catch (Exception e) {
-        outboxRepository.save(msg);
+        transactionTemplate.executeWithoutResult(status -> outboxRepository.save(msg));
+        
         log.warn(
             "Ошибка отправки outbox: outboxId={}, topic={}, attempts={}, error={}",
             msg.getId(),

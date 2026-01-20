@@ -1,0 +1,15 @@
+E:\test-project\generator-service\src\main\java\com\example\generator\api\dto\StatsResponse.java
+E:\test-project\generator-service\src\main\java\com\example\generator\api\StatsController.java
+E:\test-project\generator-service\src\main\java\com\example\generator\config\KafkaConfig.java
+E:\test-project\generator-service\src\main\java\com\example\generator\domain\EventStatus.java
+E:\test-project\generator-service\src\main\java\com\example\generator\domain\GeneratedEvent.java
+E:\test-project\generator-service\src\main\java\com\example\generator\domain\OutboxMessage.java
+E:\test-project\generator-service\src\main\java\com\example\generator\domain\OutboxStatus.java
+E:\test-project\generator-service\src\main\java\com\example\generator\GeneratorApplication.java
+E:\test-project\generator-service\src\main\java\com\example\generator\kafka\AckListener.java
+E:\test-project\generator-service\src\main\java\com\example\generator\messaging\EventAckMessage.java
+E:\test-project\generator-service\src\main\java\com\example\generator\messaging\EventCreatedMessage.java
+E:\test-project\generator-service\src\main\java\com\example\generator\repo\GeneratedEventRepository.java
+E:\test-project\generator-service\src\main\java\com\example\generator\repo\OutboxMessageRepository.java
+E:\test-project\generator-service\src\main\java\com\example\generator\service\EventGeneratorJob.java
+E:\test-project\generator-service\src\main\java\com\example\generator\service\OutboxPublisherJob.java

@@ -1,7 +1,7 @@
 package com.example.registrar.mapper;
 
 import com.example.registrar.domain.RegisteredEvent;
-import com.example.registrar.messaging.EventCreatedMessage;
+import com.example.messaging.EventCreatedMessage;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;

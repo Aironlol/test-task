@@ -4,7 +4,7 @@ import com.example.generator.domain.EventStatus;
 import com.example.generator.domain.GeneratedEvent;
 import com.example.generator.domain.OutboxMessage;
 import com.example.generator.domain.OutboxStatus;
-import com.example.generator.messaging.EventCreatedMessage;
+import com.example.messaging.EventCreatedMessage;
 import com.example.generator.mapper.EventMapper;
 import com.example.generator.repo.GeneratedEventRepository;
 import com.example.generator.repo.OutboxMessageRepository;

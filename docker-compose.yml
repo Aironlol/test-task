@@ -37,7 +37,8 @@ services:
 
   generator-service:
     build:
-      context: ./generator-service
+      context: .
+      dockerfile: generator-service/Dockerfile
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/app
       SPRING_DATASOURCE_USERNAME: app
@@ -58,7 +59,8 @@ services:
 
   registrar-service:
     build:
-      context: ./registrar-service
+      context: .
+      dockerfile: registrar-service/Dockerfile
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/app
       SPRING_DATASOURCE_USERNAME: app

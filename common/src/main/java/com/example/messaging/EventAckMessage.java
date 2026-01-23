@@ -1,4 +1,4 @@
-package com.example.generator.messaging;
+package com.example.messaging;
 
 import lombok.Builder;
 
@@ -7,4 +7,3 @@ import java.util.UUID;
 
 @Builder
 public record EventAckMessage(UUID eventId, String sourceService, Instant registeredAt, String status) {}
-

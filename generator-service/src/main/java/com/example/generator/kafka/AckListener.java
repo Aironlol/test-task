@@ -1,6 +1,6 @@
 package com.example.generator.kafka;
 
-import com.example.generator.messaging.EventAckMessage;
+import com.example.messaging.EventAckMessage;
 import com.example.generator.domain.EventStatus;
 import com.example.generator.repo.GeneratedEventRepository;
 import java.time.Instant;
